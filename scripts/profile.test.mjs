@@ -71,23 +71,39 @@ test('aggregates bytes, not percentages, across pages of public originals only',
   assert.match(result.overview, />6 days<\/text>/);
   assert.match(result.overview, />2 days<\/text>/);
   assert.match(result.overview, />623<\/text>/);
-  assert.doesNotMatch(result.overview, /Stars received|Forks received/);
+  assert.doesNotMatch(result.overview, /Stars received|Forks received|class="frame"/);
+  assert.doesNotMatch(result.languages, /class="frame"/);
   assert.match(result.overview, />14<\/text>/);
   assert.match(result.readme, /^intro[\s\S]*owner\/alpha#7[\s\S]*footer$/);
   assert.doesNotMatch(result.readme, /old|unsafe/);
 });
 
-test('only publishes public, safe activity and suppresses profile pushes', () => {
-  const push = { ...event, type: 'PushEvent', payload: { head: 'a'.repeat(40) } };
+test('only publishes public, safe activity up to 15 items and suppresses profile pushes', () => {
+  const push = { ...event, type: 'PushEvent', payload: { head: 'a'.repeat(40), ref: 'refs/heads/main' } };
   const pull = { ...event, type: 'PullRequestEvent', payload: { action: 'merged', number: 9 } };
+  const branch = { ...event, type: 'CreateEvent', payload: { ref_type: 'branch', ref: 'feat/test' } };
+  const fork = { ...event, type: 'ForkEvent', payload: {} };
+  const release = { ...event, type: 'ReleaseEvent', payload: { action: 'published', release: { tag_name: 'v1.2.0' } } };
+  const del = { ...event, type: 'DeleteEvent', payload: { ref_type: 'branch', ref: 'old-branch' } };
   const text = activity([{ ...event, public: false }, { ...event, repo: { name: 'a/b](url)' } },
     { ...push, repo: { name: 'zuraruldev/zuraruldev' } }, { ...push, payload: { head: 'bad' } },
-    { ...event, type: 'WatchEvent', payload:{action:'started'} }, push, pull, event]);
-  assert.equal(text.split('\n').length, 4);
+    { ...event, type: 'WatchEvent', payload: { action: 'started' } }, push, branch, fork, release, del, pull, event]);
+  assert.equal(text.split('\n').length, 8);
   assert.match(text, /Starred/);
-  assert.match(text, /commit\/a{40}/);
+  assert.match(text, /commit\/a{40}.*tree\/main/);
+  assert.match(text, /Created branch.*feat\/test/);
+  assert.match(text, /Forked/);
+  assert.match(text, /Published release.*v1\.2\.0/);
+  assert.match(text, /Deleted branch `old-branch`/);
   assert.match(text, /pull\/9/);
   assert.match(text, /issues\/7/);
+
+  const many = Array.from({ length: 20 }, (_, i) => ({
+    ...event,
+    type: 'PushEvent',
+    payload: { head: String(i).padStart(40, 'b'), ref: 'refs/heads/main' },
+  }));
+  assert.equal(activity(many).split('\n').length, 15);
 });
 
 test('no activity and no language bytes have explicit empty states', async () => {

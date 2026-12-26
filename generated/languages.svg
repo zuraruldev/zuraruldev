@@ -1,17 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="236" viewBox="0 0 400 236" role="img">
   <title>Language distribution by file size</title>
   <style>
-    rect.frame { fill: #fff; stroke: #d1d9e0 }
     text { font: 14px system-ui, sans-serif; fill: #1f2328 }
     .title { font-size: 18px; font-weight: 600; fill: #0969da }
     .note { font-size: 12px; fill: #59636e }
     .value { font-weight: 600; text-anchor: end; font-variant-numeric: tabular-nums }
     @media (prefers-color-scheme: dark) {
-      rect.frame { fill: #0d1117; stroke: #3d444d }
       text { fill: #f0f6fc } .title { fill: #58a6ff } .note { fill: #b1bac4 }
     }
   </style>
-  <rect class="frame" x=".5" y=".5" width="399" height="235" rx="7"/>
   <text x="22" y="33" class="title">Language distribution by file size</text>
   <text x="22" y="55" class="note">Public repositories · forks excluded</text>
   <rect x="22.00" y="68" width="201.36" height="8" fill="#3178c6"/>

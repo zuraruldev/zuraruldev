@@ -165,34 +165,61 @@ export async function contributions(get) {
     || 'No public project contributions yet.';
 }
 
+const refPattern = /^(?!\.\.)(?!.*\/\.\.)[A-Za-z0-9._/-]{1,80}$/;
+
+function cleanRef(raw) {
+  if (typeof raw !== 'string') return null;
+  const trimmed = raw.replace(/^refs\/(?:heads|tags)\//, '');
+  return refPattern.test(trimmed) ? trimmed : null;
+}
+
 function describe(event) {
   const repo = event?.repo?.name;
   if (event?.public !== true || !validRepo(repo) || repo.toLowerCase() === `${user}/${user}`) return;
   const url = `https://github.com/${repo}`;
-  const project = `[${repo}](${url})`;
-  const { action, number, issue, head, pull_request: pr, ref_type: kind } = event.payload ?? {};
+  const project = `[\`${repo}\`](${url})`;
+  const { action, number, issue, head, ref, ref_type: kind, pull_request: pr, release } = event.payload ?? {};
   if (event.type === 'PushEvent' && typeof head === 'string' && /^[a-f0-9]{40}$/.test(head)) {
-    return `Pushed [\`${head.slice(0, 7)}\`](${url}/commit/${head}) to ${project}`;
+    const branch = cleanRef(ref);
+    const branchPart = branch ? ` to [\`${branch}\`](${url}/tree/${encodeURI(branch)})` : '';
+    return `📦 Pushed [\`${head.slice(0, 7)}\`](${url}/commit/${head})${branchPart} in ${project}`;
   }
-  if (event.type === 'WatchEvent' && action === 'started') return `Starred ${project}`;
-  if (event.type === 'ForkEvent') return `Forked ${project}`;
-  if (event.type === 'CreateEvent' && kind === 'repository') return `Created ${project}`;
-  if (event.type === 'CreateEvent' && ['branch', 'tag'].includes(kind)) return `Created a ${kind} in ${project}`;
+  if (event.type === 'WatchEvent' && action === 'started') return `⭐ Starred ${project}`;
+  if (event.type === 'ForkEvent') return `🍴 Forked ${project}`;
+  if (event.type === 'CreateEvent' && kind === 'repository') return `✨ Created repository ${project}`;
+  if (event.type === 'CreateEvent' && (kind === 'branch' || kind === 'tag')) {
+    const name = cleanRef(ref);
+    const refPart = name ? ` [\`${name}\`](${url}/tree/${encodeURI(name)})` : '';
+    return `${kind === 'tag' ? '🏷️' : '🆕'} Created ${kind}${refPart} in ${project}`;
+  }
+  if (event.type === 'DeleteEvent' && (kind === 'branch' || kind === 'tag')) {
+    const name = cleanRef(ref);
+    return `🗑️ Deleted ${kind}${name ? ` \`${name}\`` : ''} in ${project}`;
+  }
+  if (event.type === 'ReleaseEvent' && action === 'published') {
+    const tag = cleanRef(release?.tag_name);
+    if (!tag) return;
+    return `🚀 Published release [\`${tag}\`](${url}/releases/tag/${encodeURI(tag)}) in ${project}`;
+  }
   const verbs = new Map([['opened', 'Opened'], ['closed', 'Closed'], ['reopened', 'Reopened'], ['merged', 'Merged']]);
   if (event.type === 'IssuesEvent' && verbs.has(action) && natural(issue?.number) && issue.number > 0) {
-    return `${verbs.get(action)} issue [${repo}#${issue.number}](${url}/issues/${issue.number})`;
+    return `❗️ ${verbs.get(action)} issue [\`${repo}#${issue.number}\`](${url}/issues/${issue.number})`;
+  }
+  if (event.type === 'IssueCommentEvent' && action === 'created' && natural(issue?.number) && issue.number > 0) {
+    const segment = issue.pull_request ? 'pull' : 'issues';
+    return `💬 Commented on [\`${repo}#${issue.number}\`](${url}/${segment}/${issue.number})`;
   }
   const id = number ?? pr?.number;
   if (!natural(id) || id === 0) return;
-  const link = `[${repo}#${id}](${url}/pull/${id})`;
-  if (event.type === 'PullRequestEvent' && verbs.has(action)) return `${verbs.get(action)} pull request ${link}`;
-  if (event.type === 'PullRequestReviewEvent') return `Reviewed ${link}`;
-  if (event.type === 'PullRequestReviewCommentEvent') return `Commented on ${link}`;
+  const link = `[\`${repo}#${id}\`](${url}/pull/${id})`;
+  if (event.type === 'PullRequestEvent' && verbs.has(action)) return `🔀 ${verbs.get(action)} pull request ${link}`;
+  if (event.type === 'PullRequestReviewEvent') return `👀 Reviewed ${link}`;
+  if (event.type === 'PullRequestReviewCommentEvent') return `💬 Commented on ${link}`;
 }
 
 export function activity(events) {
   if (!Array.isArray(events)) throw new Error('Invalid events response');
-  const items = [...new Set(events.map(describe).filter(Boolean))].slice(0, 10);
+  const items = [...new Set(events.map(describe).filter(Boolean))].slice(0, 15);
   return items.map((line, i) => `${i + 1}. ${line}`).join('\n') || 'No recent public activity.';
 }
 
@@ -213,17 +240,14 @@ function card(title, subtitle, body) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="236" viewBox="0 0 400 236" role="img">
   <title>${title}</title>
   <style>
-    rect.frame { fill: #fff; stroke: #d1d9e0 }
     text { font: 14px system-ui, sans-serif; fill: #1f2328 }
     .title { font-size: 18px; font-weight: 600; fill: #0969da }
     .note { font-size: 12px; fill: #59636e }
     .value { font-weight: 600; text-anchor: end; font-variant-numeric: tabular-nums }
     @media (prefers-color-scheme: dark) {
-      rect.frame { fill: #0d1117; stroke: #3d444d }
       text { fill: #f0f6fc } .title { fill: #58a6ff } .note { fill: #b1bac4 }
     }
   </style>
-  <rect class="frame" x=".5" y=".5" width="399" height="235" rx="7"/>
   <text x="22" y="33" class="title">${title}</text>
   <text x="22" y="55" class="note">${subtitle}</text>
 ${body}
