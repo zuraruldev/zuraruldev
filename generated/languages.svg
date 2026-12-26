@@ -14,19 +14,19 @@
   <rect class="frame" x=".5" y=".5" width="399" height="235" rx="7"/>
   <text x="22" y="33" class="title">Language distribution by file size</text>
   <text x="22" y="55" class="note">Public repositories · forks excluded</text>
-  <rect x="22.00" y="68" width="202.04" height="8" fill="#3178c6"/>
+  <rect x="22.00" y="68" width="201.36" height="8" fill="#3178c6"/>
   <circle cx="27" cy="94" r="5" fill="#3178c6"/>
-  <text x="42" y="99">TypeScript</text><text x="378" y="99" class="value">56.8%</text>
-  <rect x="224.04" y="68" width="89.61" height="8" fill="#e3b341"/>
+  <text x="42" y="99">TypeScript</text><text x="378" y="99" class="value">56.6%</text>
+  <rect x="223.36" y="68" width="89.31" height="8" fill="#e3b341"/>
   <circle cx="27" cy="117" r="5" fill="#e3b341"/>
-  <text x="42" y="122">Kotlin</text><text x="378" y="122" class="value">25.2%</text>
-  <rect x="313.65" y="68" width="46.95" height="8" fill="#3fb950"/>
+  <text x="42" y="122">Kotlin</text><text x="378" y="122" class="value">25.1%</text>
+  <rect x="312.67" y="68" width="47.99" height="8" fill="#3fb950"/>
   <circle cx="27" cy="140" r="5" fill="#3fb950"/>
-  <text x="42" y="145">JavaScript</text><text x="378" y="145" class="value">13.2%</text>
-  <rect x="360.60" y="68" width="8.62" height="8" fill="#a371f7"/>
+  <text x="42" y="145">JavaScript</text><text x="378" y="145" class="value">13.5%</text>
+  <rect x="360.66" y="68" width="8.59" height="8" fill="#a371f7"/>
   <circle cx="27" cy="163" r="5" fill="#a371f7"/>
   <text x="42" y="168">CSS</text><text x="378" y="168" class="value">2.4%</text>
-  <rect x="369.22" y="68" width="7.33" height="8" fill="#f78166"/>
+  <rect x="369.25" y="68" width="7.31" height="8" fill="#f78166"/>
   <circle cx="27" cy="186" r="5" fill="#f78166"/>
   <text x="42" y="191">Python</text><text x="378" y="191" class="value">2.1%</text>
   <rect x="376.56" y="68" width="1.44" height="8" fill="#848d97"/>

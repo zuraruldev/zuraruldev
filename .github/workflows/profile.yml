@@ -1,17 +1,20 @@
 name: Refresh profile
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: '23 2,14 * * *'
+    - cron: '*/5 * * * *'
 
-permissions:
-  contents: write
-
-concurrency: profile-refresh
+concurrency:
+  group: profile-refresh
+  cancel-in-progress: false
 
 jobs:
   refresh:
     if: github.repository == 'zuraruldev/zuraruldev' && github.ref_name == github.event.repository.default_branch
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -19,6 +22,7 @@ jobs:
       - run: node --test
       - run: node scripts/profile.mjs
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Publish changed profile files
         run: |
@@ -27,4 +31,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'chore: refresh public profile stats'
+          git pull --rebase --autostash origin main
           git push
