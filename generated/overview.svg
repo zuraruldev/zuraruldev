@@ -11,7 +11,7 @@
   </style>
   <text x="22" y="33" class="title">GitHub stats</text>
   <text x="22" y="55" class="note">@zuraruldev · all-time activity</text>
-  <text x="22" y="89">Original repositories</text><text x="378" y="89" class="value">7</text>
+  <text x="22" y="89">Original repositories</text><text x="378" y="89" class="value">6</text>
   <text x="22" y="120">Longest streak</text><text x="378" y="120" class="value">78 days</text>
   <text x="22" y="151">Current streak</text><text x="378" y="151" class="value">78 days</text>
   <text x="22" y="182">Issues &amp; pull requests opened</text><text x="378" y="182" class="value">18</text>
