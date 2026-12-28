@@ -11,22 +11,22 @@
   </style>
   <text x="22" y="33" class="title">Language distribution by file size</text>
   <text x="22" y="55" class="note">Public repositories · forks excluded</text>
-  <rect x="22.00" y="68" width="171.07" height="8" fill="#3178c6"/>
+  <rect x="22.00" y="68" width="145.32" height="8" fill="#3178c6"/>
   <circle cx="27" cy="94" r="5" fill="#3178c6"/>
-  <text x="42" y="99">TypeScript</text><text x="378" y="99" class="value">48.1%</text>
-  <rect x="193.07" y="68" width="106.77" height="8" fill="#e3b341"/>
+  <text x="42" y="99">TypeScript</text><text x="378" y="99" class="value">40.8%</text>
+  <rect x="167.32" y="68" width="106.28" height="8" fill="#e3b341"/>
   <circle cx="27" cy="117" r="5" fill="#e3b341"/>
-  <text x="42" y="122">Kotlin</text><text x="378" y="122" class="value">30.0%</text>
-  <rect x="299.84" y="68" width="53.25" height="8" fill="#3fb950"/>
+  <text x="42" y="122">JavaScript</text><text x="378" y="122" class="value">29.9%</text>
+  <rect x="273.61" y="68" width="65.32" height="8" fill="#3fb950"/>
   <circle cx="27" cy="140" r="5" fill="#3fb950"/>
-  <text x="42" y="145">JavaScript</text><text x="378" y="145" class="value">15.0%</text>
-  <rect x="353.09" y="68" width="8.81" height="8" fill="#a371f7"/>
+  <text x="42" y="145">Kotlin</text><text x="378" y="145" class="value">18.3%</text>
+  <rect x="338.93" y="68" width="26.17" height="8" fill="#a371f7"/>
   <circle cx="27" cy="163" r="5" fill="#a371f7"/>
-  <text x="42" y="168">CSS</text><text x="378" y="168" class="value">2.5%</text>
-  <rect x="361.90" y="68" width="8.74" height="8" fill="#f78166"/>
+  <text x="42" y="168">Rust</text><text x="378" y="168" class="value">7.4%</text>
+  <rect x="365.10" y="68" width="5.84" height="8" fill="#f78166"/>
   <circle cx="27" cy="186" r="5" fill="#f78166"/>
-  <text x="42" y="191">Python</text><text x="378" y="191" class="value">2.5%</text>
-  <rect x="370.64" y="68" width="7.36" height="8" fill="#848d97"/>
+  <text x="42" y="191">CSS</text><text x="378" y="191" class="value">1.6%</text>
+  <rect x="370.94" y="68" width="7.06" height="8" fill="#848d97"/>
   <circle cx="27" cy="209" r="5" fill="#848d97"/>
-  <text x="42" y="214">Other</text><text x="378" y="214" class="value">2.1%</text>
+  <text x="42" y="214">Other</text><text x="378" y="214" class="value">2.0%</text>
 </svg>
